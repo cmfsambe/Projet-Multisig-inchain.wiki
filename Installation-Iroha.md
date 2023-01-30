@@ -58,10 +58,17 @@ sudo docker run -it --name iroha \
 -p 50051:50051 \
 -v $(pwd)/iroha/example:/opt/iroha_data \
 -v blockstore:/tmp/block_store \
---network=reseau-ihora \
+--network==reseau-ihora== \
 --entrypoint=/bin/bash \
 hyperledger/iroha:latest
 ~~~
 
+
+
+Lancer le conteneur Iroha
+
+~~~
+irohad --config config.docker --genesis_block genesis.block --keypair_name node0
+~~~
 
 
