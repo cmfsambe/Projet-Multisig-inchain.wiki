@@ -2,7 +2,7 @@ Welcome to the Projet-Multisig-inchain wiki!
 
 # Prérequis
 
-Une machine avec Docker installé
+Une machine avec Git et Docker installé
 
 Installation de docker
 ~~~
@@ -26,7 +26,7 @@ D'abord on va créer un réseau Docker pour permettre aux conteneurs Postgres et
 sudo docker network create reseau-iroha
 ~~~
 
-- Ajout du conteneur Postgres (port 5432)
+- Ajout du conteneur Postgres (configuration sur le port 5432):
 
 ~~~
 sudo docker run --name postgres \
@@ -36,5 +36,32 @@ sudo docker run --name postgres \
 --network=reseau-iroha \
 -d postgres:9.5
 ~~~
+
+- Création d'un volume de stockage persistant nommé "blockstore" pour storer les blocks sur notre blockchain.
+
+~~~
+sudo docker volume create blockstore
+~~~
+
+- Configurer Iroha sur le réseau. telecharger le code à partir du repo Ihora (https://github.com/hyperledger/iroha) (installer Git si nécessaire)
+
+~~~
+sudo apt-get install git
+git clone -b develop https://github.com/hyperledger/iroha --depth=1
+~~~
+
+- Démarrer le conteneur Iroha : 
+(genesis block set up)
+
+~~~
+sudo docker run -it --name iroha \
+-p 50051:50051 \
+-v $(pwd)/iroha/example:/opt/iroha_data \
+-v blockstore:/tmp/block_store \
+--network=reseau-ihora \
+--entrypoint=/bin/bash \
+hyperledger/iroha:latest
+~~~
+
 
 
